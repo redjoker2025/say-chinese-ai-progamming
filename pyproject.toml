@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+"""
+说人话AI编程 - 项目配置文件
+"""
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shuorenuaibiancheng"
+version = "1.0.0"
+description = "说人话AI编程 - 面向初中生的中文编程语言编译器"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "说人话AI编程团队"}
+]
+keywords = ["chinese", "programming", "compiler", "ai", "education"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Software Development :: Compilers",
+]
+
+dependencies = [
+    "PyQt6>=6.4.0",
+    "PyQt6-Qt6>=6.4.0",
+    "PyQt6-sip>=13.4.0",
+    "requests>=2.28.0",
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[project.scripts]
+shuorenuaibiancheng = "main:main"
+
+[project.gui-scripts]
+shuorenuaibiancheng-gui = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gui*", "compiler*", "ai_module*"]
